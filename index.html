@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manajemen Akuakultur — Platform Edukasi JIHAN</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ===== CSS VARIABLES — THEME SYSTEM ===== */
+:root {
+  --bg: #F0F4F8;
+  --bg2: #E2EAF0;
+  --bg3: #D0DCE8;
+  --text: #102A43;
+  --text2: #334E68;
+  --text3: #627D98;
+  --accent: #1982C4;
+  --accent2: #0B69A3;
+  --accent3: #E8F4FD;
+  --card: #FFFFFF;
+  --border: #C9D8E8;
+  --shadow: rgba(16,42,67,0.12);
+  --shadow2: rgba(16,42,67,0.06);
+  --code-bg: #EBF4FB;
+  --tag-bg: #D1ECF9;
+  --table-head: #1982C4;
+  --table-alt: #F0F7FD;
+  --green: #2E8B57;
+  --red: #C0392B;
+  --orange: #E67E22;
+  --warn: #FFF3CD;
+  --warn-border: #F0A500;
+}
+[data-theme="warm"] {
+  --bg: #F4F7F4;
+  --bg2: #E8EFE8;
+  --bg3: #D8E4D8;
+  --text: #2F3E46;
+  --text2: #3D5046;
+  --text3: #5F7A64;
+  --accent: #84A98C;
+  --accent2: #52796F;
+  --accent3: #EAF2EA;
+  --card: #FAFCFA;
+  --border: #C5D8C6;
+  --shadow: rgba(47,62,70,0.12);
+  --shadow2: rgba(47,62,70,0.06);
+  --code-bg: #EBF2EB;
+  --tag-bg: #D4E8D5;
+  --table-head: #52796F;
+  --table-alt: #F0F7F0;
+}
+[data-theme="dark"] {
+  --bg: #1E1E1E;
+  --bg2: #252525;
+  --bg3: #2D2D2D;
+  --text: #F5F5F5;
+  --text2: #CCCCCC;
+  --text3: #999999;
+  --accent: #00BFFF;
+  --accent2: #0099CC;
+  --accent3: #0D2A3A;
+  --card: #2A2A2A;
+  --border: #3A3A3A;
+  --shadow: rgba(0,0,0,0.4);
+  --shadow2: rgba(0,0,0,0.2);
+  --code-bg: #1A2A35;
+  --tag-bg: #0D2A3A;
+  --table-head: #004D6B;
+  --table-alt: #222C32;
+  --green: #4CAF82;
+  --red: #F44336;
+  --orange: #FF9800;
+  --warn: #332800;
+  --warn-border: #CC8800;
+}
+
+/* ===== LOADING SCREEN ===== */
+#loading-screen {
+  position: fixed; inset: 0; z-index: 9999;
+  background: linear-gradient(135deg, #0a3d62, #1982C4, #0c7abf);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+#loading-screen.hidden {
+  opacity: 0; pointer-events: none; transform: scale(1.05);
+}
+.loading-scene {
+  position: relative; width: 340px; height: 180px;
+  overflow: hidden;
+}
+.water-waves {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 60px;
+  overflow: hidden;
+}
+.wave {
+  position: absolute; bottom: 0; width: 200%; height: 60px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 50% 50% 0 0 / 30px 30px 0 0;
+  animation: wave-move 2s ease-in-out infinite;
+}
+.wave:nth-child(2) {
+  background: rgba(255,255,255,0.08);
+  animation: wave-move 2.5s ease-in-out infinite reverse;
+  height: 45px;
+}
+@keyframes wave-move {
+  0%,100% { transform: translateX(-50%) scaleY(1); }
+  50% { transform: translateX(0%) scaleY(1.2); }
+}
+
+/* DUCK SVG ANIMATION */
+.duck-container {
+  position: absolute; bottom: 48px; left: 10px;
+  animation: duck-walk 3.5s ease-in-out infinite;
+}
+@keyframes duck-walk {
+  0% { transform: translateX(0px); }
+  45% { transform: translateX(230px); }
+  50% { transform: translateX(230px) scaleX(-1); }
+  95% { transform: translateX(0px) scaleX(-1); }
+  100% { transform: translateX(0px) scaleX(1); }
+}
+.duck-body {
+  animation: duck-bob 0.4s ease-in-out infinite alternate;
+}
+@keyframes duck-bob {
+  0% { transform: translateY(0px) rotate(-2deg); }
+  100% { transform: translateY(-4px) rotate(2deg); }
+}
+
+/* FISH ANIMATION */
+.fish-1 { position: absolute; bottom: 70px; left: 60px; animation: fish-swim 2.8s ease-in-out infinite; font-size: 26px; filter: drop-shadow(0 0 6px rgba(255,220,100,0.7)); }
+.fish-2 { position: absolute; bottom: 85px; left: 170px; animation: fish-swim 2s ease-in-out infinite 0.6s; font-size: 20px; filter: drop-shadow(0 0 6px rgba(100,220,255,0.7)); }
+.fish-3 { position: absolute; bottom: 60px; left: 240px; animation: fish-swim 3.2s ease-in-out infinite 0.3s; font-size: 22px; filter: drop-shadow(0 0 6px rgba(255,150,100,0.7)); }
+@keyframes fish-swim {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-10px) rotate(-5deg); }
+  75% { transform: translateY(5px) rotate(3deg); }
+}
+.splash {
+  position: absolute; bottom: 55px;
+  animation: splash-pop 0.8s ease-out infinite;
+  font-size: 18px; opacity: 0;
+}
+.splash-1 { left: 65px; animation-delay: 1.4s; }
+.splash-2 { left: 185px; animation-delay: 2s; }
+@keyframes splash-pop {
+  0% { opacity: 0; transform: translateY(0) scale(0.5); }
+  30% { opacity: 1; transform: translateY(-15px) scale(1); }
+  100% { opacity: 0; transform: translateY(-25px) scale(0.3); }
+}
+.loading-title {
+  color: #fff; font-family: 'Playfair Display', serif;
+  font-size: clamp(1.4rem, 4vw, 1.9rem); font-weight: 700;
+  text-align: center; margin-top: 20px;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+.loading-sub {
+  color: rgba(255,255,255,0.75); font-family: 'Source Serif 4', serif;
+  font-size: 0.95rem; margin-top: 8px; text-align: center;
+}
+.loading-dots { display: flex; gap: 8px; margin-top: 20px; justify-content: center; }
+.loading-dots span {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: rgba(255,255,255,0.6);
+  animation: dot-pulse 1.2s ease-in-out infinite;
+}
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dot-pulse {
+  0%,100% { transform: scale(1); background: rgba(255,255,255,0.4); }
+  50% { transform: scale(1.4); background: rgba(255,255,255,1); }
+}
+
+/* ===== BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 16px; line-height: 1.75;
+  transition: background 0.4s, color 0.4s;
+  overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: linear-gradient(135deg, var(--accent2) 0%, var(--accent) 60%, #5BC8F5 100%);
+  padding: clamp(40px, 8vw, 80px) clamp(20px, 5vw, 60px) clamp(30px, 6vw, 60px);
+  text-align: center; position: relative; overflow: hidden;
+}
+header::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 40px);
+}
+header::after {
+  content: '🐟🦐🌊🐙🦀🐡🌿';
+  position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
+  font-size: 28px; letter-spacing: 12px; opacity: 0.18; white-space: nowrap;
+}
+.header-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.2); color: #fff;
+  padding: 4px 16px; border-radius: 20px;
+  font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase;
+  font-family: 'JetBrains Mono', monospace; margin-bottom: 16px;
+  backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.3);
+}
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 6vw, 3.5rem); font-weight: 900;
+  color: #fff; line-height: 1.2;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+header p.header-sub {
+  color: rgba(255,255,255,0.85); font-size: clamp(0.9rem, 2vw, 1.1rem);
+  max-width: 600px; margin: 12px auto 0;
+}
+
+/* ===== THEME SWITCHER ===== */
+.theme-bar {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--card); border-bottom: 2px solid var(--border);
+  padding: 10px 20px; display: flex; align-items: center;
+  gap: 10px; flex-wrap: wrap;
+  box-shadow: 0 2px 12px var(--shadow2);
+  transition: background 0.4s, border-color 0.4s;
+}
+.theme-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+  color: var(--text3); text-transform: uppercase; letter-spacing: 1px;
+  margin-right: 4px;
+}
+.theme-btn {
+  border: 2px solid var(--border); border-radius: 22px;
+  padding: 5px 16px; cursor: pointer; font-size: 0.82rem;
+  font-family: 'Source Serif 4', serif; font-weight: 600;
+  transition: all 0.25s ease; white-space: nowrap;
+}
+.theme-btn.classic { background: #F0F4F8; color: #102A43; border-color: #1982C4; }
+.theme-btn.warm { background: #F4F7F4; color: #2F3E46; border-color: #84A98C; }
+.theme-btn.dark-btn { background: #1E1E1E; color: #F5F5F5; border-color: #00BFFF; }
+.theme-btn.active { transform: scale(1.05); box-shadow: 0 0 0 3px var(--accent); }
+.theme-btn:hover { transform: scale(1.07); }
+
+.toc-toggle {
+  margin-left: auto; background: var(--accent); color: #fff;
+  border: none; border-radius: 22px; padding: 5px 16px;
+  font-size: 0.82rem; cursor: pointer; font-family: 'Source Serif 4', serif;
+  transition: all 0.25s;
+}
+.toc-toggle:hover { background: var(--accent2); }
+
+/* ===== TABLE OF CONTENTS ===== */
+#toc-panel {
+  background: var(--card); border-bottom: 2px solid var(--border);
+  padding: 0; max-height: 0; overflow: hidden;
+  transition: max-height 0.5s ease, padding 0.3s;
+}
+#toc-panel.open { max-height: 600px; padding: 20px; overflow-y: auto; }
+.toc-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px; max-width: 1100px; margin: 0 auto;
+}
+.toc-item a {
+  display: block; padding: 8px 14px;
+  background: var(--bg2); border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0; color: var(--text2);
+  text-decoration: none; font-size: 0.88rem;
+  transition: all 0.2s;
+}
+.toc-item a:hover {
+  background: var(--accent3); border-left-color: var(--accent2);
+  color: var(--accent2); padding-left: 18px;
+}
+
+/* ===== LAYOUT ===== */
+main { max-width: 1100px; margin: 0 auto; padding: clamp(20px, 5vw, 50px) clamp(16px, 4vw, 40px); }
+
+/* ===== CHAPTER HEADERS ===== */
+.chapter-header {
+  position: relative; margin: clamp(40px,8vw,80px) 0 30px;
+  padding: clamp(20px,4vw,40px) clamp(20px,4vw,40px) clamp(20px,4vw,40px) clamp(30px,5vw,60px);
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 16px; overflow: hidden;
+  box-shadow: 0 8px 30px var(--shadow);
+}
+.chapter-header::before {
+  content: ''; position: absolute; top: -50%; right: -10%;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+}
+.chapter-header::after {
+  content: ''; position: absolute; bottom: -40%; right: 5%;
+  width: 150px; height: 150px; border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+}
+.chapter-num {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+  color: rgba(255,255,255,0.7); text-transform: uppercase;
+  letter-spacing: 3px; margin-bottom: 6px;
+}
+.chapter-header h2 {
+  font-family: 'Playfair Display', serif; font-size: clamp(1.3rem,4vw,2rem);
+  color: #fff; font-weight: 700; line-height: 1.3; position: relative; z-index: 1;
+}
+.chapter-icon { font-size: 2.5rem; position: absolute; right: 30px; top: 50%; transform: translateY(-50%); opacity: 0.7; }
+
+/* ===== SECTION HEADERS ===== */
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.2rem, 3vw, 1.6rem); font-weight: 700;
+  color: var(--text); margin: 36px 0 16px;
+  padding-bottom: 10px; border-bottom: 2px solid var(--accent);
+  display: flex; align-items: center; gap: 10px;
+}
+.section-title::before {
+  content: ''; display: inline-block;
+  width: 6px; height: 24px; background: var(--accent);
+  border-radius: 3px; flex-shrink: 0;
+}
+.subsection-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1rem, 2.5vw, 1.25rem); font-weight: 700;
+  color: var(--accent2); margin: 28px 0 12px;
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: clamp(18px,4vw,32px);
+  margin: 20px 0; box-shadow: 0 2px 12px var(--shadow2);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.4s;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 6px 24px var(--shadow); }
+
+/* ===== INFO BOX ===== */
+.info-box {
+  background: var(--accent3); border-left: 4px solid var(--accent);
+  border-radius: 0 12px 12px 0; padding: 16px 20px; margin: 20px 0;
+  font-size: 0.95rem; color: var(--text2);
+}
+.info-box strong { color: var(--accent2); }
+.warn-box {
+  background: var(--warn); border-left: 4px solid var(--warn-border);
+  border-radius: 0 12px 12px 0; padding: 16px 20px; margin: 20px 0;
+  font-size: 0.95rem;
+}
+
+/* ===== SPECIES CARDS (flip) ===== */
+.species-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin: 24px 0;
+}
+.species-flip {
+  perspective: 1000px;
+  height: 260px;
+  cursor: pointer;
+}
+.species-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.species-flip:hover .species-flip-inner,
+.species-flip.flipped .species-flip-inner {
+  transform: rotateY(180deg);
+}
+.species-front,
+.species-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 4px 20px var(--shadow);
+}
+.species-front {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  text-align: center;
+  gap: 10px;
+}
+.species-back {
+  background: var(--card);
+  color: var(--text);
+  border: 2px solid var(--accent);
+  transform: rotateY(180deg);
+  font-size: 0.83rem;
+  gap: 0;
+  justify-content: center;
+  padding: 16px 20px;
+}
+.species-emoji { font-size: 3rem; }
+.species-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.species-latin {
+  font-style: italic;
+  font-size: 0.82rem;
+  opacity: 0.85;
+}
+.species-hint {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  margin-top: auto;
+}
+.species-back-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+}
+.species-back-row:last-child { border-bottom: none; }
+.spec-label {
+  font-weight: 600;
+  color: var(--text3);
+  font-size: 0.78rem;
+}
+.spec-val {
+  color: var(--accent2);
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-align: right;
+}
+
+/* ===== TABLES ===== */
+.table-wrap { overflow-x: auto; border-radius: 12px; box-shadow: 0 2px 12px var(--shadow2); margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; background: var(--card); }
+th {
+  background: var(--table-head); color: #fff;
+  padding: 12px 16px; text-align: left; font-family: 'Source Serif 4', serif;
+  font-weight: 600; font-size: 0.88rem;
+}
+td { padding: 10px 16px; border-bottom: 1px solid var(--border); font-size: 0.88rem; vertical-align: top; }
+tr:nth-child(even) td { background: var(--table-alt); }
+tr:hover td { background: var(--accent3); transition: background 0.2s; }
+
+/* ===== CODE / PRE BLOCKS ===== */
+.code-block {
+  background: var(--code-bg); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px; margin: 18px 0;
+  font-family: 'JetBrains Mono', monospace; font-size: clamp(0.72rem, 2vw, 0.83rem);
+  line-height: 1.7; color: var(--text2); overflow-x: auto;
+  white-space: pre-wrap; word-break: break-word;
+  box-shadow: inset 0 2px 8px var(--shadow2);
+  transition: background 0.4s, color 0.4s;
+}
+.code-block .highlight { color: var(--accent); font-weight: 700; }
+.code-block .good { color: var(--green); }
+.code-block .bad { color: var(--red); }
+.code-block .warn-text { color: var(--orange); }
+
+/* ===== PARAM MONITOR CARD ===== */
+.param-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px; margin: 20px 0;
+}
+.param-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px; text-align: center;
+  position: relative; overflow: hidden;
+  transition: transform 0.2s;
+}
+.param-card:hover { transform: translateY(-3px); }
+.param-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+}
+.param-card.good::before { background: var(--green); }
+.param-card.warn::before { background: var(--orange); }
+.param-card.danger::before { background: var(--red); }
+.param-icon { font-size: 1.8rem; margin-bottom: 6px; }
+.param-value { font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; font-weight: 700; color: var(--accent); }
+.param-name { font-size: 0.78rem; color: var(--text3); margin-top: 4px; }
+.param-status { font-size: 0.72rem; margin-top: 6px; padding: 2px 10px; border-radius: 20px; display: inline-block; }
+.good .param-status { background: #d4edda; color: #155724; }
+.warn .param-status { background: var(--warn); color: #664d00; }
+.danger .param-status { background: #f8d7da; color: #721c24; }
+[data-theme="dark"] .good .param-status { background: #1a3d26; color: #6fcf97; }
+[data-theme="dark"] .warn .param-status { background: #332800; color: #ffc107; }
+[data-theme="dark"] .danger .param-status { background: #3d1a1a; color: #eb5757; }
+
+/* ===== DISEASE ALERT CARDS ===== */
+.disease-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
+.disease-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden;
+  box-shadow: 0 2px 10px var(--shadow2);
+  transition: transform 0.2s;
+}
+.disease-card:hover { transform: translateY(-3px); }
+.disease-header {
+  padding: 12px 16px;
+  display: flex; align-items: center; gap: 10px; color: #fff;
+}
+.disease-header.high { background: #C0392B; }
+.disease-header.medium { background: #E67E22; }
+.disease-header.low { background: #2980B9; }
+[data-theme="dark"] .disease-header.high { background: #8B1A1A; }
+[data-theme="dark"] .disease-header.medium { background: #7A4A00; }
+[data-theme="dark"] .disease-header.low { background: #1A4A6B; }
+.disease-icon { font-size: 1.4rem; }
+.disease-name { font-weight: 700; font-size: 0.9rem; }
+.disease-level { font-size: 0.72rem; opacity: 0.85; }
+.disease-body { padding: 14px 16px; font-size: 0.84rem; }
+.disease-row { display: flex; gap: 8px; margin: 5px 0; }
+.disease-row .dl { font-weight: 600; color: var(--text3); min-width: 80px; }
+.disease-row .dv { color: var(--text2); }
+
+/* ===== COMPARISON TABLE / RADAR VISUAL ===== */
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+.compare-card {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+.compare-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+.compare-card h4 {
+  font-family: 'Playfair Display', serif;
+  color: var(--accent2);
+  margin-bottom: 14px;
+  font-size: 1rem;
+}
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  font-size: 0.78rem;
+}
+.bar-label {
+  width: 90px;
+  text-align: right;
+  color: var(--text3);
+  flex-shrink: 0;
+}
+.bar-track {
+  flex: 1;
+  background: var(--bg2);
+  border-radius: 20px;
+  height: 8px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transition: width 1s ease;
+}
+.bar-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text2);
+  width: 60px;
+  text-align: left;
+}
+
+/* ===== SUPPLY CHAIN ===== */
+.chain-steps {
+  display: flex; align-items: stretch; gap: 0; margin: 24px 0;
+  flex-wrap: wrap; justify-content: center;
+}
+.chain-step {
+  background: var(--card); border: 2px solid var(--border);
+  border-radius: 12px; padding: 14px 18px; text-align: center;
+  min-width: 120px; flex: 1; max-width: 180px;
+  position: relative; font-size: 0.82rem;
+  transition: all 0.2s;
+}
+.chain-step:hover { border-color: var(--accent); background: var(--accent3); }
+.chain-step:not(:last-child)::after {
+  content: '→'; position: absolute; right: -20px; top: 50%;
+  transform: translateY(-50%); font-size: 1.2rem; color: var(--accent);
+  z-index: 1;
+}
+@media (max-width: 600px) {
+  .chain-steps { flex-direction: column; align-items: stretch; }
+  .chain-step { max-width: none; }
+  .chain-step:not(:last-child)::after { content: '↓'; right: 50%; transform: translateX(50%); top: unset; bottom: -22px; }
+  .chain-step:not(:last-child) { margin-bottom: 24px; }
+}
+.chain-icon { font-size: 1.8rem; margin-bottom: 6px; }
+.chain-label { font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.chain-detail { color: var(--text3); font-size: 0.77rem; }
+
+/* ===== TAXONOMY BLOCK ===== */
+.taxonomy-chain {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  margin: 14px 0; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem;
+}
+.taxon-badge {
+  background: var(--tag-bg); color: var(--accent2);
+  padding: 4px 12px; border-radius: 20px; border: 1px solid var(--border);
+  display: flex; flex-direction: column; align-items: center;
+}
+.taxon-rank { font-size: 0.65rem; color: var(--text3); text-transform: uppercase; }
+.taxon-sep { color: var(--text3); }
+
+/* ===== CARBON CHART ===== */
+.carbon-chart { margin: 20px 0; }
+.carbon-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.carbon-species { width: 160px; font-size: 0.85rem; color: var(--text2); text-align: right; flex-shrink: 0; }
+.carbon-bar-wrap { flex: 1; background: var(--bg2); border-radius: 20px; height: 26px; overflow: hidden; position: relative; }
+.carbon-bar { height: 100%; border-radius: 20px; display: flex; align-items: center; padding-left: 10px; font-size: 0.75rem; color: #fff; font-weight: 600; font-family: 'JetBrains Mono', monospace; transition: width 1.5s ease; }
+.carbon-bar.meat { background: linear-gradient(90deg, #C0392B, #E74C3C); }
+.carbon-bar.chicken { background: linear-gradient(90deg, #E67E22, #F39C12); }
+.carbon-bar.shrimp { background: linear-gradient(90deg, #F39C12, #F1C40F); }
+.carbon-bar.salmon { background: linear-gradient(90deg, #27AE60, #2ECC71); }
+.carbon-bar.catfish { background: linear-gradient(90deg, #1E8BC3, #3498DB); }
+.carbon-bar.tilapia { background: linear-gradient(90deg, #1982C4, #5BC8F5); }
+.carbon-bar.seaweed { background: linear-gradient(90deg, #27AE60, #58D68D); width: 15% !important; }
+.carbon-bar.oyster { background: linear-gradient(90deg, #52796F, #84A98C); width: 15% !important; }
+.carbon-neg { font-size: 0.75rem; color: var(--green); font-weight: 700; margin-left: 8px; }
+
+/* ===== MONITORING SCHEDULE ===== */
+.schedule-tabs { display: flex; gap: 4px; margin-bottom: 16px; flex-wrap: wrap; }
+.sched-tab { background: var(--bg2); color: var(--text2); border: 1px solid var(--border); border-radius: 8px; padding: 6px 14px; cursor: pointer; font-size: 0.83rem; transition: all 0.2s; }
+.sched-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.sched-content { display: none; }
+.sched-content.active { display: block; }
+.sched-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px; border-bottom: 1px solid var(--border); }
+.sched-item:last-child { border-bottom: none; }
+.sched-bullet { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+.sched-text { font-size: 0.88rem; color: var(--text2); }
+.sched-text strong { display: block; color: var(--text); margin-bottom: 2px; }
+
+/* ===== LIFESTYLE CYCLE ===== */
+.lifecycle { display: flex; flex-direction: column; gap: 0; margin: 20px 0; }
+.lc-step { display: flex; align-items: stretch; gap: 0; }
+.lc-line { width: 40px; display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+.lc-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 3px solid var(--card); box-shadow: 0 0 0 2px var(--accent); flex-shrink: 0; margin-top: 16px; }
+.lc-connector { width: 2px; background: var(--accent); flex: 1; min-height: 20px; opacity: 0.4; }
+.lc-content { flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin: 8px 0 8px 10px; }
+.lc-title { font-weight: 700; color: var(--accent2); font-size: 0.9rem; }
+.lc-desc { font-size: 0.83rem; color: var(--text2); margin-top: 4px; }
+
+/* ===== BIOSECURITY LEVELS ===== */
+.biosec-levels { display: flex; flex-direction: column; gap: 10px; margin: 20px 0; }
+.biosec-level { display: flex; align-items: center; gap: 14px; padding: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+.biosec-num { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0; }
+.biosec-text { font-size: 0.88rem; color: var(--text2); }
+.biosec-text strong { color: var(--text); display: block; margin-bottom: 2px; }
+
+/* ===== TECH STACK ===== */
+.tech-layers { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
+.tech-layer { padding: 16px; border-radius: 12px; border: 1px solid var(--border); }
+.tech-layer:nth-child(1) { background: linear-gradient(135deg, rgba(25,130,196,0.08), rgba(25,130,196,0.02)); border-left: 4px solid var(--accent); }
+.tech-layer:nth-child(2) { background: linear-gradient(135deg, rgba(39,174,96,0.08), rgba(39,174,96,0.02)); border-left: 4px solid var(--green); }
+.tech-layer:nth-child(3) { background: linear-gradient(135deg, rgba(230,126,34,0.08), rgba(230,126,34,0.02)); border-left: 4px solid var(--orange); }
+.tech-layer:nth-child(4) { background: linear-gradient(135deg, rgba(155,89,182,0.08), rgba(155,89,182,0.02)); border-left: 4px solid #9B59B6; }
+.tech-layer-title { font-weight: 700; margin-bottom: 10px; color: var(--text); font-size: 0.9rem; }
+.tech-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tech-tag { background: var(--tag-bg); color: var(--accent2); padding: 3px 12px; border-radius: 20px; font-size: 0.78rem; border: 1px solid var(--border); }
+
+/* ===== REFERENCES TABLE ===== */
+.ref-table th { background: var(--accent2); }
+.ref-tag { background: var(--tag-bg); color: var(--accent2); padding: 2px 10px; border-radius: 20px; font-size: 0.75rem; display: inline-block; font-family: 'JetBrains Mono', monospace; }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--bg2); border-top: 2px solid var(--border);
+  text-align: center; padding: 40px 20px;
+  color: var(--text3); font-size: 0.85rem; margin-top: 60px;
+}
+footer strong { color: var(--accent); }
+
+/* ===== SCROLL REVEAL ===== */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== BACK TO TOP ===== */
+#back-top {
+  position: fixed; bottom: 24px; right: 20px; z-index: 200;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--accent); color: #fff; border: none;
+  font-size: 1.3rem; cursor: pointer; box-shadow: 0 4px 16px var(--shadow);
+  opacity: 0; transition: opacity 0.3s, transform 0.3s;
+  display: flex; align-items: center; justify-content: center;
+}
+#back-top.visible { opacity: 1; }
+#back-top:hover { transform: translateY(-3px); }
+
+/* ===== TAG BADGES ===== */
+.badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+.badge-green { background: #d4edda; color: #155724; }
+.badge-red { background: #f8d7da; color: #721c24; }
+.badge-blue { background: var(--tag-bg); color: var(--accent2); }
+[data-theme="dark"] .badge-green { background: #1a3d26; color: #6fcf97; }
+[data-theme="dark"] .badge-red { background: #3d1a1a; color: #eb5757; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+  .species-grid { grid-template-columns: 1fr 1fr; }
+  .param-grid { grid-template-columns: repeat(2, 1fr); }
+  .disease-grid { grid-template-columns: 1fr; }
+  .compare-grid { grid-template-columns: 1fr; }
+  .chapter-icon { display: none; }
+}
+@media (max-width: 380px) {
+  .species-grid { grid-template-columns: 1fr; }
+  .param-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== LOADING SCREEN ===== -->
+<div id="loading-screen">
+  <div class="loading-scene">
+    <div class="water-waves">
+      <div class="wave"></div>
+      <div class="wave"></div>
+    </div>
+    <!-- Fish swimming -->
+    <div class="fish-1">🐟</div>
+    <div class="fish-2">🐠</div>
+    <div class="fish-3">🐡</div>
+    <div class="splash splash-1">💧</div>
+    <div class="splash splash-2">💦</div>
+    <!-- Duck chasing fish -->
+    <div class="duck-container">
+      <div class="duck-body">
+        <svg width="60" height="48" viewBox="0 0 60 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Body -->
+          <ellipse cx="28" cy="32" rx="20" ry="13" fill="#F5C518"/>
+          <!-- Head -->
+          <circle cx="46" cy="20" r="10" fill="#F5C518"/>
+          <!-- Eye -->
+          <circle cx="50" cy="17" r="2.5" fill="#1a1a1a"/>
+          <circle cx="51" cy="16" r="0.8" fill="white"/>
+          <!-- Beak -->
+          <polygon points="56,18 64,21 56,24" fill="#FF8C00"/>
+          <!-- Wing detail -->
+          <ellipse cx="22" cy="31" rx="12" ry="7" fill="#E6B000" opacity="0.5"/>
+          <!-- Left foot -->
+          <polygon points="14,43 10,48 20,48 22,43" fill="#FF8C00"/>
+          <!-- Right foot -->
+          <polygon points="26,43 22,48 32,48 34,43" fill="#FF8C00"/>
+          <!-- Tail feather -->
+          <ellipse cx="8" cy="28" rx="6" ry="4" fill="#E6B000" transform="rotate(-20,8,28)"/>
+          <!-- Water ripples under feet -->
+          <ellipse cx="18" cy="46" rx="14" ry="3" fill="rgba(100,180,255,0.3)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="loading-title">🌊 Platform Edukasi Akuakultur</div>
+  <div class="loading-sub">Untuk JIHAN — Memuat materi lengkap...</div>
+  <div class="loading-dots"><span></span><span></span><span></span></div>
+</div>
+
+<!-- ===== THEME BAR ===== -->
+<div class="theme-bar">
+  <span class="theme-label">🎨 Tema:</span>
+  <button class="theme-btn classic active" onclick="setTheme('classic', this)">🧊 Klasik</button>
+  <button class="theme-btn warm" onclick="setTheme('warm', this)">🌿 Hangat</button>
+  <button class="theme-btn dark-btn" onclick="setTheme('dark', this)">🌑 Gelap</button>
+  <button class="toc-toggle" onclick="toggleTOC()">📋 Daftar Isi</button>
+</div>
+
+<!-- ===== TABLE OF CONTENTS ===== -->
+<div id="toc-panel">
+  <div class="toc-grid">
+    <div class="toc-item"><a href="#bab1">💧 Bab 1: Akuakultur Air Tawar</a></div>
+    <div class="toc-item"><a href="#nila">🐟 2.1 Ikan Nila</a></div>
+    <div class="toc-item"><a href="#lele">🐠 2.2 Ikan Lele</a></div>
+    <div class="toc-item"><a href="#gurami">🐡 2.3 Ikan Gurami</a></div>
+    <div class="toc-item"><a href="#patin">🐟 2.4 Ikan Patin</a></div>
+    <div class="toc-item"><a href="#bab3">🌊 Bab 3: Akuakultur Air Payau</a></div>
+    <div class="toc-item"><a href="#vaname">🦐 3.2 Udang Vaname</a></div>
+    <div class="toc-item"><a href="#bandeng">🐟 3.3 Ikan Bandeng</a></div>
+    <div class="toc-item"><a href="#bab4">🌊 Bab 4: Akuakultur Laut</a></div>
+    <div class="toc-item"><a href="#kerapu">🐡 4.2 Ikan Kerapu</a></div>
+    <div class="toc-item"><a href="#kakap">🐟 4.3 Kakap Putih</a></div>
+    <div class="toc-item"><a href="#rumputlaut">🌿 4.4 Rumput Laut</a></div>
+    <div class="toc-item"><a href="#bab5">⛵ Bab 5: Offshore Aquaculture</a></div>
+    <div class="toc-item"><a href="#bab6">🤖 Bab 6: Teknologi Modern</a></div>
+    <div class="toc-item"><a href="#referensi">📚 Referensi Akademik</a></div>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="header-badge">Riset Akademik Lengkap</div>
+  <h1>Manajemen Akuakultur<br>Tawar, Payau & Laut</h1>
+  <p class="header-sub">Platform Edukasi Komprehensif · Disusun untuk JIHAN · Dilengkapi dengan visualisasi interaktif untuk kemudahan belajar</p>
+</header>
+
+<main>
+
+<!-- ========================================================
+     BAB 1: AIR TAWAR
+     ======================================================== -->
+<div id="bab1" class="chapter-header reveal">
+  <div class="chapter-num">Bab 1</div>
+  <h2>Akuakultur Air Tawar</h2>
+  <div class="chapter-icon">💧</div>
+</div>
+
+<div class="reveal">
+<h3 class="section-title">1.1 Karakteristik Ekosistem Air Tawar</h3>
+
+<div class="info-box">
+  <strong>💡 Apa itu Akuakultur Air Tawar?</strong><br>
+  Sistem produksi organisme akuatik dalam perairan dengan <strong>salinitas (kadar garam) kurang dari 0,5 ppt</strong> (bagian per seribu). Meliputi sungai, danau, waduk, rawa, dan kolam buatan.<br><br>
+  🇮🇩 Indonesia memiliki potensi perairan darat seluas <strong>54 juta hektar</strong> — salah satu terbesar di dunia!
+</div>
+
+<h4 class="subsection-title">📊 Parameter Fisikokimia Air Tawar</h4>
+<p style="font-size:0.88rem;color:var(--text3);margin-bottom:10px">Parameter ini menentukan apakah kondisi air cocok untuk budidaya. Pastikan nilainya berada dalam kisaran optimal!</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Parameter</th><th>Kisaran Alami</th><th>Optimal Budidaya</th><th>Arti Sederhana</th></tr>
+  <tr><td>Salinitas (kadar garam)</td><td>0–0,5 ppt</td><td>0–0,3 ppt</td><td>Hampir tawar sempurna</td></tr>
+  <tr><td>Suhu</td><td>20–32°C</td><td>26–30°C</td><td>Hangat seperti kolam renang outdoor</td></tr>
+  <tr><td>DO (Oksigen terlarut)</td><td>4–10 mg/L</td><td>&gt;5 mg/L</td><td>Oksigen cukup untuk ikan bernafas</td></tr>
+  <tr><td>pH (tingkat keasaman)</td><td>5,5–8,5</td><td>6,5–8,5</td><td>Netral – sedikit basa, seperti air minum</td></tr>
+  <tr><td>Alkalinitas</td><td>20–200 mg/L CaCO₃</td><td>80–150 mg/L</td><td>Penyangga kestabilan pH</td></tr>
+  <tr><td>Kesadahan</td><td>20–300 mg/L CaCO₃</td><td>50–150 mg/L</td><td>Kandungan mineral air</td></tr>
+  <tr><td>Amonia (TAN)</td><td>&lt;0,1–2 mg/L</td><td>&lt;1 mg/L</td><td>Racun dari kotoran ikan, harus rendah!</td></tr>
+  <tr><td>Turbiditas (kekeruhan)</td><td>5–200 NTU</td><td>20–40 NTU</td><td>Air agak keruh, ada plankton</td></tr>
+</table>
+</div>
+
+<h4 class="subsection-title">🔬 Osmoregulasi — Bagaimana Ikan Tawar Mengatur Garam dalam Tubuhnya</h4>
+<div class="info-box">
+  <strong>🤔 Kenapa ini penting untuk diketahui?</strong><br>
+  Ikan air tawar hidup di air yang kandungan garamnya <em>lebih sedikit</em> dari dalam tubuhnya. Ini menyebabkan air terus masuk ke tubuh ikan dan garam terus keluar. Ikan harus "bekerja keras" melawan ini!
+</div>
+
+<div class="card">
+  <strong>🐟 Tantangan Osmotik & Solusi Fisiologis Ikan Air Tawar:</strong>
+  <div class="lifecycle" style="margin-top:16px">
+    <div class="lc-step">
+      <div class="lc-line"><div class="lc-dot"></div><div class="lc-connector"></div></div>
+      <div class="lc-content"><div class="lc-title">Masalah 1: Air masuk terus ke tubuh</div><div class="lc-desc">Lingkungan air memiliki ion lebih sedikit dari tubuh ikan → air berosmosis masuk lewat kulit dan insang</div></div>
+    </div>
+    <div class="lc-step">
+      <div class="lc-line"><div class="lc-dot"></div><div class="lc-connector"></div></div>
+      <div class="lc-content"><div class="lc-title">Masalah 2: Garam keluar dari tubuh</div><div class="lc-desc">Ion Na⁺, Cl⁻, Ca²⁺ terus berdifusi keluar melalui insang dan kulit</div></div>
+    </div>
+    <div class="lc-step">
+      <div class="lc-line"><div class="lc-dot"></div><div class="lc-connector"></div></div>
+      <div class="lc-content"><div class="lc-title">✅ Solusi: Insang aktif menyerap ion</div><div class="lc-desc">Pompa Na⁺/K⁺-ATPase bekerja di insang untuk menyerap garam dari air — butuh banyak energi!</div></div>
+    </div>
+    <div class="lc-step">
+      <div class="lc-line"><div class="lc-dot"></div><div class="lc-connector"></div></div>
+      <div class="lc-content"><div class="lc-title">✅ Solusi: Ginjal produksi urin encer & banyak</div><div class="lc-desc">Membuang kelebihan air: 50–300 mL/kg berat badan per hari (jauh lebih banyak dari ikan laut!)</div></div>
+    </div>
+    <div class="lc-step">
+      <div class="lc-line"><div class="lc-dot"></div></div>
+      <div class="lc-content"><div class="lc-title">✅ Solusi: Kulit tidak permeabel</div><div class="lc-desc">Lapisan mukosa kulit mengurangi masuknya air berlebih</div></div>
+    </div>
+  </div>
+  <div class="warn-box" style="margin-top:16px">
+    <strong>💡 Implikasi Budidaya:</strong> Karena ikan air tawar butuh energi besar untuk osmoregulasi, kualitas mineral air (Ca²⁺, Mg²⁺) sangat penting. Trik: tambahkan <strong>garam NaCl 0,1–0,3%</strong> untuk mengurangi stres osmotik!
+  </div>
+</div>
+</div>
+
+<!-- ========================================================
+     BAB 2: KOMODITAS AIR TAWAR
+     ======================================================== -->
+<div class="chapter-header reveal" style="background: linear-gradient(135deg, #1565A0, #1982C4, #4FC3F7);">
+  <div class="chapter-num">Bab 2</div>
+  <h2>Komoditas Unggulan Air Tawar Indonesia</h2>
+  <div class="chapter-icon">🐟</div>
+</div>
+
+<!-- SPECIES OVERVIEW CARDS -->
+<div class="reveal">
+<div class="info-box">
+  <strong>🖱️ Tips:</strong> Arahkan kursor (atau tap di HP) pada kartu spesies di bawah untuk melihat data teknis budidaya!
+</div>
+<div class="species-grid">
+  <div class="species-flip" onclick="this.classList.toggle('flipped')">
+    <div class="species-flip-inner">
+      <div class="species-front">
+        <div class="species-emoji">🐟</div>
+        <div class="species-name">Ikan Nila</div>
+        <div class="species-latin">Oreochromis niloticus</div>
+        <div class="species-hint">↔ Tap untuk detail</div>
+      </div>
+      <div class="species-back">
+        <div class="species-back-row"><span class="spec-label">FCR</span><span class="spec-val">1,2–1,5</span></div>
+        <div class="species-back-row"><span class="spec-label">Siklus</span><span class="spec-val">4–6 bulan</span></div>
+        <div class="species-back-row"><span class="spec-label">Padat Tebar</span><span class="spec-val">3–50 ekor/m²</span></div>
+        <div class="species-back-row"><span class="spec-label">Produksi</span><span class="spec-val">3–25 ton/ha</span></div>
+        <div class="species-back-row"><span class="spec-label">Penyakit Utama</span><span class="spec-val">Streptococcosis, TiLV</span></div>
+        <div class="species-back-row"><span class="spec-label">Sistem Terbaik</span><span class="spec-val">Bioflok / HDPE</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="species-flip" onclick="this.classList.toggle('flipped')">
+    <div class="species-flip-inner">
+      <div class="species-front" style="background:linear-gradient(135deg,#5D4037,#8D6E63)">
+        <div class="species-emoji">🐠</div>
+        <div class="species-name">Ikan Lele</div>
+        <div class="species-latin">Clarias gariepinus</div>
+        <div class="species-hint">↔ Tap untuk detail</div>
+      </div>
+      <div class="species-back">
+        <div class="species-back-row"><span class="spec-label">FCR</span><span class="spec-val">0,6–1,2 ⭐ Terbaik!</span></div>
+        <div class="species-back-row"><span class="spec-label">Siklus</span><span class="spec-val">2–3 bulan</span></div>
+        <div class="species-back-row"><span class="spec-label">Padat Tebar</span><span class="spec-val">200–1000 ekor/m²</span></div>
+        <div class="species-back-row"><span class="spec-label">Produksi</span><span class="spec-val">50–150 kg/kolam</span></div>
+        <div class="species-back-row"><span class="spec-label">Penyakit Utama</span><span class="spec-val">MAS, Saprolegnia</span></div>
+        <div class="species-back-row"><span class="spec-label">Sistem Terbaik</span><span class="spec-val">Bioflok / Terpal</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="species-flip" onclick="this.classList.toggle('flipped')">
+    <div class="species-flip-inner">
+      <div class="species-front" style="background:linear-gradient(135deg,#2E7D32,#66BB6A)">
+        <div class="species-emoji">🐡</div>
+        <div class="species-name">Ikan Gurami</div>
+        <div class="species-latin">Osphronemus goramy</div>
+        <div class="species-hint">↔ Tap untuk detail</div>
+      </div>
+      <div class="species-back">
+        <div class="species-back-row"><span class="spec-label">Harga/kg</span><span class="spec-val">Rp 30–60 ribu 💰</span></div>
+        <div class="species-back-row"><span class="spec-label">Siklus</span><span class="spec-val">9–12 bulan</span></div>
+        <div class="species-back-row"><span class="spec-label">Padat Tebar</span><span class="spec-val">3–10 ekor/m²</span></div>
+        <div class="species-back-row"><span class="spec-label">Produksi</span><span class="spec-val">5–8 ton/ha</span></div>
+        <div class="species-back-row"><span class="spec-label">Penyakit Utama</span><span class="spec-val">Aeromonas, ICH</span></div>
+        <div class="species-back-row"><span class="spec-label">Sistem Terbaik</span><span class="spec-val">Kolam Tanah</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="species-flip" onclick="this.classList.toggle('flipped')">
+    <div class="species-flip-inner">
+      <div class="species-front" style="background:linear-gradient(135deg,#E65100,#FF8F00)">
+        <div class="species-emoji">🐟</div>
+        <div class="species-name">Ikan Patin</div>
+        <div class="species-latin">Pangasianodon hypophthalmus</div>
+        <div class="species-hint">↔ Tap untuk detail</div>
+      </div>
+      <div class="species-back">
+        <div class="species-back-row"><span class="spec-label">Ekspor</span><span class="spec-val">USD 2,5–4/kg fillet</span></div>
+        <div class="species-back-row"><span class="spec-label">Siklus</span><span class="spec-val">8–12 bulan</span></div>
+        <div class="species-back-row"><span class="spec-label">FCR</span><span class="spec-val">1,2–1,8</span></div>
+        <div class="species-back-row"><span class="spec-label">Berat Panen</span><span class="spec-val">1–2 kg</span></div>
+        <div class="species-back-row"><span class="spec-label">Masalah Utama</span><span class="spec-val">Rasa tanah (geosmin)</span></div>
+        <div class="species-back-row"><span class="spec-label">Pusat Produksi</span><span class="spec-val">Sumatera Selatan</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- NILA SECTION -->
+<div id="nila" class="reveal">
+<h3 class="section-title">2.1 Ikan Nila (Oreochromis niloticus)</h3>
+
+<h4 class="subsection-title">🌳 Klasifikasi Ilmiah</h4>
+<div class="taxonomy-chain">
+  <div class="taxon-badge"><span class="taxon-rank">Kingdom</span>Animalia</div>
+  <span class="taxon-sep">›</span>
+  <div class="taxon-badge"><span class="taxon-rank">Filum</span>Chordata</div>
+  <span class="taxon-sep">›</span>
+  <div class="taxon-badge"><span class="taxon-rank">Kelas</span>Actinopterygii</div>
+  <span class="taxon-sep">›</span>
+  <div class="taxon-badge"><span class="taxon-rank">Ordo</span>Perciformes</div>
+  <span class="taxon-sep">›</span>
+  <div class="taxon-badge"><span class="taxon-rank">Famili</span>Cichlidae</div>
+  <span class="taxon-sep">›</span>
+  <div class="taxon-badge"><span class="taxon-rank">Genus</span>Oreochromis</div>
+  <span class="taxon-sep">›</span>
+  <div class="taxon-badge" style="background:var(--accent);color:#fff"><span class="taxon-rank" style="color:rgba(255,255,255,0.7)">Spesies</span>O. niloticus</div>
+</div>
+
+<div class="card">
+  <strong>⭐ Mengapa Nila Jadi Favorit Budidaya?</strong>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px">
+    <div style="background:var(--bg2);border-radius:10px;padding:12px;font-size:0.84rem">✅ <strong>Omnivora</strong> — makan fitoplankton, zooplankton, dan pakan buatan</div>
+    <div style="background:var(--bg2);border-radius:10px;padding:12px;font-size:0.84rem">✅ <strong>Tumbuh cepat</strong> — SGR 3–5%/hari, 500g dalam 4–6 bulan</div>
+    <div style="background:var(--bg2);border-radius:10px;padding:12px;font-size:0.84rem">✅ <strong>Tahan penyakit</strong> — sistem imun kuat, toleran kualitas air buruk</div>
+    <div style="background:var(--bg2);border-radius:10px;padding:12px;font-size:0.84rem">✅ <strong>Toleran hipoksia</strong> — bertahan di DO rendah yang mematikan spesies lain</div>
+    <div style="background:var(--bg2);border-radius:10px;padding:12px;font-size:0.84rem">✅ <strong>Gizi tinggi</strong> — protein 17–19%, lemak 2–4%</div>
+    <div style="background:var(--bg2);border-radius:10px;padding:12px;font-size:0.84rem">⚠️ <strong>Reproduksi cepat</strong> — matang di umur 3–4 bulan, hati-hati kepadatan!</div>
+  </div>
+</div>
+
+<h4 class="subsection-title">🏊 Sistem Budidaya Nila — Perbandingan</h4>
+<div class="compare-grid">
+  <div class="compare-card">
+    <h4>🌱 Kolam Tanah</h4>
+    <div class="bar-row"><span class="bar-label">Produksi</span><div class="bar-track"><div class="bar-fill" style="width:35%"></div></div><span class="bar-val">~35%</span></div>
+    <div class="bar-row"><span class="bar-label">Biaya Awal</span><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div><span class="bar-val">Rendah</span></div>
+    <div class="bar-row"><span class="bar-label">Biosekuriti</span><div class="bar-track"><div class="bar-fill" style="width:25%"></div></div><span class="bar-val">~25%</span></div>
+    <p style="font-size:0.78rem;color:var(--text3);margin-top:10px">3–10 ekor/m², 3–8 ton/ha/siklus, siklus 4–6 bln</p>
+  </div>
+  <div class="compare-card">
+    <h4>🔵 Kolam HDPE</h4>
+    <div class="bar-row"><span class="bar-label">Produksi</span><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div><span class="bar-val">~70%</span></div>
+    <div class="bar-row"><span class="bar-label">Biaya Awal</span><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><span class="bar-val">Menengah</span></div>
+    <div class="bar-row"><span class="bar-label">Biosekuriti</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><span class="bar-val">~80%</span></div>
+    <p style="font-size:0.78rem;color:var(--text3);margin-top:10px">20–50 ekor/m², 15–25 ton/ha/siklus, zero kebocoran</p>
+  </div>
+  <div class="compare-card">
+    <h4>🌊 KJA (Keramba Jaring Apung)</h4>
+    <div class="bar-row"><span class="bar-label">Produksi</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div><span class="bar-val">~90%</span></div>
+    <div class="bar-row"><span class="bar-label">Biaya Awal</span><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div><span class="bar-val">Tinggi</span></div>
+    <div class="bar-row"><span class="bar-label">Biosekuriti</span><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><span class="bar-val">~40%</span></div>
+    <p style="font-size:0.78rem;color:var(--text3);margin-top:10px">50–200 ekor/m³, 100–200 kg/m³/siklus. Risiko: eutrofikasi!</p>
+  </div>
+  <div class="compare-card">
+    <h4>🧫 Teknologi Bioflok</h4>
+    <div class="bar-row"><span class="bar-label">Efisiensi Pakan</span><div class="bar-track"><div class="bar-fill" style="width:85%"></div></div><span class="bar-val">~85%</span></div>
+    <div class="bar-row"><span class="bar-label">FCR</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div><span class="bar-val">1,2–1,5</span></div>
+    <div class="bar-row"><span class="bar-label">Hemat Air</span><div class="bar-track"><div class="bar-fill" style="width:95%"></div></div><span class="bar-val">~95%</span></div>
+    <p style="font-size:0.78rem;color:var(--text3);margin-top:10px">Nila bisa makan bioflok 30–40% dari kebutuhan protein. Hemat pakan 25–35%!</p>
+  </div>
+</div>
+
+<h4 class="subsection-title">📅 Jadwal Monitoring Kualitas Air Nila</h4>
+<div class="card">
+  <div class="schedule-tabs">
+    <div class="sched-tab active" onclick="showSched('daily', this)">Setiap Hari</div>
+    <div class="sched-tab" onclick="showSched('twice', this)">2× Seminggu</div>
+    <div class="sched-tab" onclick="showSched('weekly', this)">1× Seminggu</div>
+  </div>
+  <div id="sched-daily" class="sched-content active">
+    <div class="sched-item"><div class="sched-bullet">🌅</div><div class="sched-text"><strong>DO (Oksigen Terlarut)</strong>Harus &gt;5 mg/L — Jika &lt;3 mg/L, aktifkan kincir air darurat segera!</div></div>
+    <div class="sched-item"><div class="sched-bullet">🌡️</div><div class="sched-text"><strong>Suhu Air</strong>Target 26–30°C — suhu terlalu panas atau dingin stres bagi ikan</div></div>
+    <div class="sched-item"><div class="sched-bullet">👁️</div><div class="sched-text"><strong>Transparansi Secchi Disk</strong>Target 30–40 cm — cermin kecerahan air dan kepadatan plankton</div></div>
+  </div>
+  <div id="sched-twice" class="sched-content">
+    <div class="sched-item"><div class="sched-bullet">⚗️</div><div class="sched-text"><strong>pH Air</strong>Target 6,5–8,5 — koreksi dengan kapur tohor jika pH &lt;6,5</div></div>
+    <div class="sched-item"><div class="sched-bullet">☠️</div><div class="sched-text"><strong>Amonia (TAN)</strong>Harus &lt;1 mg/L — kurangi pakan segera jika &gt;2 mg/L karena bisa membunuh ikan</div></div>
+    <div class="sched-item"><div class="sched-bullet">🟢</div><div class="sched-text"><strong>Warna Air</strong>Ideal: hijau cerah (tanda plankton sehat). Hindari warna coklat atau jernih sekali.</div></div>
+  </div>
+  <div id="sched-weekly" class="sched-content">
+    <div class="sched-item"><div class="sched-bullet">💧</div><div class="sched-text"><strong>Nitrit</strong>Harus &lt;0,1 mg/L — nitrit tinggi adalah tanda sistem nitrifikasi bermasalah</div></div>
+    <div class="sched-item"><div class="sched-bullet">🪨</div><div class="sched-text"><strong>Alkalinitas</strong>Target 80–150 mg/L CaCO₃ — menjaga stabilitas pH jangka panjang</div></div>
+    <div class="sched-item"><div class="sched-bullet">⚖️</div><div class="sched-text"><strong>Sampling Pertumbuhan</strong>Ambil sampel ikan, ukur berat — estimasi biomassa total dan FCR berjalan</div></div>
+  </div>
+</div>
+
+<h4 class="subsection-title">🦠 Penyakit Utama Nila</h4>
+<div class="disease-grid">
+  <div class="disease-card">
+    <div class="disease-header high"><span class="disease-icon">🔴</span><div><div class="disease-name">Streptococcosis</div><div class="disease-level">Risiko: TINGGI — Kerugian global USD 150–200 juta/tahun</div></div></div>
+    <div class="disease-body">
+      <div class="disease-row"><span class="dl">Agen</span><span class="dv">Streptococcus agalactiae / S. iniae</span></div>
+      <div class="disease-row"><span class="dl">Gejala</span><span class="dv">Mata menonjol, perdarahan sirip, renang berputar-putar</span></div>
+      <div class="disease-row"><span class="dl">Risiko</span><span class="dv">Suhu &gt;30°C + kepadatan tinggi + stres</span></div>
+      <div class="disease-row"><span class="dl">Solusi</span><span class="dv">Vaksin komersial, vitamin C, biosekuriti ketat</span></div>
+    </div>
+  </div>
+  <div class="disease-card">
+    <div class="disease-header medium"><span class="disease-icon">🟠</span><div><div class="disease-name">MAS (Motile Aeromonad)</div><div class="disease-level">Risiko: SEDANG</div></div></div>
+    <div class="disease-body">
+      <div class="disease-row"><span class="dl">Agen</span><span class="dv">Aeromonas hydrophila, A. sobria</span></div>
+      <div class="disease-row"><span class="dl">Gejala</span><span class="dv">Lesi merah di kulit, perut kembung, operkulum merah</span></div>
+      <div class="disease-row"><span class="dl">Faktor</span><span class="dv">Amonia tinggi, cedera fisik pada ikan</span></div>
+      <div class="disease-row"><span class="dl">Solusi</span><span class="dv">Probiotik Bacillus, perbaiki kualitas air</span></div>
+    </div>
+  </div>
+  <div class="disease-card">
+    <div class="disease-header high"><span class="disease-icon">⚠️</span><div><div class="disease-name">TiLV — Tilapia Lake Virus</div><div class="disease-level">ANCAMAN BARU — Belum ada vaksin!</div></div></div>
+    <div class="disease-body">
+      <div class="disease-row"><span class="dl">Agen</span><span class="dv">Tilapia tilapinevirus (RNA virus, ditemukan 2016)</span></div>
+      <div class="disease-row"><span class="dl">Gejala</span><span class="dv">Lesi mata, perdarahan otak, kematian 20–90%</span></div>
+      <div class="disease-row"><span class="dl">Status</span><span class="dv">Sudah masuk Indonesia! Penyebaran Asia, Amerika, Afrika</span></div>
+      <div class="disease-row"><span class="dl">Pencegahan</span><span class="dv">Biosekuriti ketat, gunakan induk SPF bersertifikat</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="card reveal">
+  <h4 style="margin-bottom:12px;color:var(--accent2)">📚 Studi Kasus: Program GIFT (Genetically Improved Farmed Tilapia)</h4>
+  <div class="info-box">
+    <strong>🔬 WorldFish Center, Filipina (1988–sekarang)</strong><br>
+    8 populasi nila liar + 4 strain budidaya dikombinasikan, lalu diseleksi selama <strong>8+ generasi</strong> berdasarkan pertumbuhan, survival, dan FCR.
+  </div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Hasil</th><th>Setelah 10 Generasi Seleksi</th></tr>
+      <tr><td>Laju Pertumbuhan</td><td><strong>+85%</strong> dibanding strain lokal biasa</td></tr>
+      <tr><td>FCR</td><td>Turun <strong>20–30%</strong> (lebih hemat pakan)</td></tr>
+      <tr><td>Survival Rate</td><td>Meningkat <strong>10–15%</strong></td></tr>
+      <tr><td>Adopsi Indonesia</td><td>GIFT masuk 1994 via KKP, jadi basis strain Nila BEST (IPB). <strong>&gt;60%</strong> produksi nila Indonesia pakai turunan GIFT!</td></tr>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- LELE SECTION -->
+<div id="lele" class="reveal">
+<h3 class="section-title">2.2 Ikan Lele (Clarias gariepinus / Clarias batrachus)</h3>
+
+<div class="card">
+  <h4 style="margin-bottom:12px;color:var(--accent2)">🆚 Dua Spesies Utama Lele di Indonesia</h4>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Karakteristik</th><th>🦶 Lele Afrika (C. gariepinus)</th><th>🏡 Lele Lokal/Dumbo (C. batrachus)</th></tr>
+      <tr><td>Asal</td><td>Afrika Sub-Sahara</td><td>Asia Tenggara</td></tr>
+      <tr><td>Pertumbuhan</td><td><span class="badge badge-green">Lebih Cepat</span></td><td>Lebih Lambat</td></tr>
+      <tr><td>FCR</td><td><strong>0,8–1,2</strong> — Terbaik!</td><td>Lebih tinggi</td></tr>
+      <tr><td>Produksi Komersial</td><td>Mayoritas industri Indonesia</td><td>Niche market, disukai konsumen tertentu</td></tr>
+      <tr><td>Adaptasi Lokal</td><td>Baik</td><td><span class="badge badge-green">Lebih Baik</span></td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="info-box">
+  <strong>🌬️ Organ Suprabranchial — Senjata Rahasia Lele!</strong><br>
+  Lele punya jaringan khusus di atas insang yang memungkinkan mereka menghirup <strong>udara atmosfer langsung</strong>! Akibatnya:
+  <ul style="margin-top:8px;padding-left:20px;font-size:0.9rem">
+    <li>Toleran kepadatan sangat tinggi: <strong>100–500 ekor/m²</strong></li>
+    <li>Bisa hidup di air dengan DO &lt;1 mg/L (tapi tetap perlu akses ke permukaan!)</li>
+    <li>⚠️ Jangan tutup kolam terlalu rapat — lele wajib bisa naik ke permukaan</li>
+  </ul>
+</div>
+
+<h4 class="subsection-title">🏆 Strain Unggul Lele Indonesia</h4>
+<div class="compare-grid">
+  <div class="compare-card">
+    <h4>🌸 Lele Sangkuriang</h4>
+    <div class="bar-row">
+      <span class="bar-label">FCR</span>
+      <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+      <span class="bar-val">0,8–1,0</span>
+    </div>
+    <p style="font-size:0.82rem;color:var(--text3);margin-top:12px;line-height:1.6">
+      Dikembangkan BBPBAT Sukabumi (2004). Hasil persilangan lele Afrika gen ke-2 × gen ke-6.
+      Toleransi kualitas air rendah lebih baik.
+    </p>
+  </div>
+  <div class="compare-card">
+    <h4>💎 Lele Mutiara</h4>
+    <div class="bar-row">
+      <span class="bar-label">SGR</span>
+      <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
+      <span class="bar-val">5,2%/hari</span>
+    </div>
+    <p style="font-size:0.82rem;color:var(--text3);margin-top:12px;line-height:1.6">
+      Dikembangkan BRIN (2014). Seleksi 3 generasi.
+      Pertumbuhan <strong>10–15% lebih cepat</strong> dari Sangkuriang!
+    </p>
+  </div>
+  <div class="compare-card">
+    <h4>🔀 Lele Masamo</h4>
+    <div class="bar-row">
+      <span class="bar-label">Pertumbuhan</span>
+      <div class="bar-track"><div class="bar-fill" style="width:80%"></div></div>
+      <span class="bar-val">Kompetitif</span>
+    </div>
+    <p style="font-size:0.82rem;color:var(--text3);margin-top:12px;line-height:1.6">
+      Hybrid: <em>C. gariepinus</em> × <em>C. macrocephalus</em>.
+      Kepala lebih besar — dicari pasar tertentu.
+    </p>
+  </div>
+</div>
+</div>
+
+<!-- GURAMI SECTION -->
+<div id="gurami" class="reveal">
+<h3 class="section-title">2.3 Ikan Gurami (Osphronemus goramy)</h3>
+<div class="info-box">
+  🇮🇩 <strong>Endemik Indonesia!</strong> Gurami berasal dari Sumatera dan Kalimantan, dan merupakan ikan air tawar dengan <strong>harga tertinggi</strong> di Indonesia (Rp 30.000–60.000/kg).
+</div>
+
+<div class="card">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div>
+      <strong style="color:var(--red)">❌ Kelemahan Gurami:</strong>
+      <ul style="padding-left:18px;font-size:0.88rem;margin-top:8px;line-height:2">
+        <li>Pertumbuhan SANGAT LAMBAT: 500g butuh 9–12 bulan</li>
+        <li>Tidak toleran suhu dingin (&lt;20°C)</li>
+        <li>Sensitif terhadap stres dan penanganan kasar</li>
+        <li>Rentan infeksi bakteri Aeromonas saat stres</li>
+        <li>Padat tebar rendah: maks 5–10 ekor/m²</li>
+      </ul>
+    </div>
+    <div>
+      <strong style="color:var(--green)">✅ Keunggulan Gurami:</strong>
+      <ul style="padding-left:18px;font-size:0.88rem;margin-top:8px;line-height:2">
+        <li>Harga premium Rp 30–60 ribu/kg</li>
+        <li>Permintaan stabil dari restoran</li>
+        <li>Tahan kualitas air buruk (labyrinth organ)</li>
+        <li>Bisa dipelihara di kolam sederhana</li>
+        <li>Nilai budaya tinggi di berbagai daerah</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- PATIN SECTION -->
+<div id="patin" class="reveal">
+<h3 class="section-title">2.4 Ikan Patin (Pangasianodon hypophthalmus)</h3>
+
+<div class="warn-box">
+  <strong>🌍 Masalah Ekspor Utama: Aroma Tanah (Muddy/Earthy Flavor)</strong><br>
+  Penyebab: <strong>Geosmin</strong> dan <strong>2-Methylisoborneol (MIB)</strong> — senyawa dari cyanobacteria dan actinomycetes yang diserap ikan dari air. Standar ekspor: kadar keduanya harus &lt;10 μg/kg daging.<br><br>
+  <strong>Solusi industri:</strong> Purging (depurasi) 3–7 hari dalam air bersih mengalir, filter activated carbon, ozonasi air, manajemen plankton.
+</div>
+</div>
+
+<!-- ========================================================
+     BAB 3: AIR PAYAU
+     ======================================================== -->
+<div id="bab3" class="chapter-header reveal" style="background: linear-gradient(135deg, #0D7A5F, #26A085, #58D68D);">
+  <div class="chapter-num">Bab 3</div>
+  <h2>Akuakultur Air Payau</h2>
+  <div class="chapter-icon">🦐</div>
+</div>
+
+<div class="reveal">
+<div class="info-box">
+  <strong>💡 Apa itu Air Payau?</strong><br>
+  Perairan dengan salinitas <strong>0,5–30 ppt</strong> — campuran air tawar dan laut. Meliputi estuari, laguna, dan tambak pesisir. 🇮🇩 Indonesia memiliki garis pantai &gt;95.000 km — potensi tambak payau terluas di dunia!
+</div>
+
+<h4 class="subsection-title">📊 Parameter Air Payau untuk Budidaya</h4>
+<div class="table-wrap">
+<table>
+  <tr><th>Parameter</th><th>Optimal Udang Vaname</th><th>Optimal Bandeng</th><th>Kisaran Aman</th></tr>
+  <tr><td>Salinitas</td><td>15–25 ppt</td><td>25–35 ppt</td><td>0,5–45 ppt</td></tr>
+  <tr><td>Suhu</td><td>23–30°C</td><td>25–32°C</td><td>15–37°C</td></tr>
+  <tr><td>DO</td><td>&gt;4 mg/L</td><td>&gt;4 mg/L</td><td>&gt;3 mg/L</td></tr>
+  <tr><td>pH</td><td>7,5–8,5</td><td>7,5–8,5</td><td>6,5–9,0</td></tr>
+  <tr><td>Amonia (TAN)</td><td>&lt;1 mg/L</td><td>&lt;1 mg/L</td><td>&lt;2 mg/L</td></tr>
+  <tr><td>H₂S (hidrogen sulfida)</td><td>&lt;0,01 mg/L</td><td>&lt;0,01 mg/L</td><td>&lt;0,05 mg/L</td></tr>
+  <tr><td>Alkalinitas</td><td>120–160 mg/L</td><td>80–120 mg/L</td><td>60–200 mg/L</td></tr>
+</table>
+</div>
+</div>
+
+<!-- UDANG VANAME -->
+<div id="vaname" class="reveal">
+<h3 class="section-title">3.2 Udang Vaname (Litopenaeus vannamei)</h3>
+
+<div class="info-box">
+  <strong>🏆 Mengapa Udang Vaname Menggantikan Udang Windu?</strong>
+  <div class="table-wrap" style="margin-top:12px">
+  <table>
+    <tr><th>Keunggulan Vaname</th><th>Vaname</th><th>Udang Windu</th></tr>
+    <tr><td>FCR (efisiensi pakan)</td><td><strong>1,2–1,6</strong> ✅</td><td>1,8–2,5</td></tr>
+    <tr><td>Siklus produksi</td><td><strong>90–100 hari</strong> ✅</td><td>110–130 hari</td></tr>
+    <tr><td>Toleransi salinitas</td><td><strong>1–45 ppt</strong> ✅</td><td>15–35 ppt</td></tr>
+    <tr><td>Ketahanan WSSV</td><td>Lebih resistan ✅</td><td>Sangat rentan</td></tr>
+  </table>
+  </div>
+</div>
+
+<h4 class="subsection-title">🔄 Siklus Hidup Udang Vaname</h4>
+<div class="lifecycle">
+  <div class="lc-step"><div class="lc-line"><div class="lc-dot"></div><div class="lc-connector"></div></div><div class="lc-content"><div class="lc-title">🌊 SPAWNING — Pemijahan di Laut Dalam</div><div class="lc-desc">Salinitas 35+ ppt. Setiap induk betina menghasilkan 100.000–250.000 butir telur.</div></div></div>
+  <div class="lc-step"><div class="lc-line"><div class="lc-dot"></div><div class="lc-connector"></div></div><div class="lc-content"><div class="lc-title">🔵 NAUPLIUS (6 tahap, 1–2 hari)</div><div class="lc-desc">Tidak makan, hidup dari cadangan kuning telur (yolk). Ukuran sangat kecil.</div></div></div>
+  <div class="lc-step"><div class="lc-line"><div class="lc-dot"></div><div class="lc-connector"></div></div><div class="lc-content"><div class="lc-title">🟢 ZOEA (3 tahap, 3–5 hari)</div><div class="lc-desc">Mulai makan! Filter feeder: memakan fitoplankton (alga mikroskopis).</div></div></div>
+  <div class="lc-step"><div class="lc-line"><div class="lc-dot"></div><div class="lc-connector"></div></div><div class="lc-content"><div class="lc-title">🟡 MYSIS (3 tahap, 3–4 hari)</div><div class="lc-desc">Menjadi predator kecil: memakan zooplankton.</div></div></div>
+  <div class="lc-step"><div class="lc-line"><div class="lc-dot"></div><div class="lc-connector"></div></div><div class="lc-content"><div class="lc-title">🦐 POST LARVA (PL-1 hingga PL-12, 12+ hari)</div><div class="lc-desc">Pada PL-10 hingga PL-12 sudah siap ditebar ke tambak pembesaran!</div></div></div>
+  <div class="lc-step"><div class="lc-line"><div class="lc-dot"></div><div class="lc-connector"></div></div><div class="lc-content"><div class="lc-title">📈 JUVENILE → SUB-ADULT → PANEN</div><div class="lc-desc">Di tambak selama 90–100 hari. Panen size 100–200 ekor/kg.</div></div></div>
+</div>
+
+<h4 class="subsection-title">🛡️ Penyakit Udang — Ancaman Terbesar Industri</h4>
+<div class="disease-grid">
+  <div class="disease-card">
+    <div class="disease-header high"><span class="disease-icon">⚡</span><div><div class="disease-name">WSSV — White Spot Syndrome Virus</div><div class="disease-level">Mortalitas: 80–100% dalam 3–7 hari!</div></div></div>
+    <div class="disease-body">
+      <div class="disease-row"><span class="dl">Tipe</span><span class="dv">DNA virus (Nimaviridae)</span></div>
+      <div class="disease-row"><span class="dl">Gejala</span><span class="dv">Bintik putih di karapas, udang menumpuk di tepi tambak</span></div>
+      <div class="disease-row"><span class="dl">Penyebaran</span><span class="dv">Air, alat, kepiting liar, burung</span></div>
+      <div class="disease-row"><span class="dl">Pencegahan</span><span class="dv">Biosekuriti ketat, benur SPF bersertifikat, filter air masuk</span></div>
+    </div>
+  </div>
+  <div class="disease-card">
+    <div class="disease-header high"><span class="disease-icon">💀</span><div><div class="disease-name">EMS/AHPND — Early Mortality Syndrome</div><div class="disease-level">Kerugian USD 1+ miliar/tahun (2012–2016)!</div></div></div>
+    <div class="disease-body">
+      <div class="disease-row"><span class="dl">Agen</span><span class="dv">Vibrio parahaemolyticus (pembawa plasmid pVA1)</span></div>
+      <div class="disease-row"><span class="dl">Gejala</span><span class="dv">Mati massal hari ke-10–30, hepatopankreas pucat/atrofi</span></div>
+      <div class="disease-row"><span class="dl">Pencegahan</span><span class="dv">Biosekuriti air, probiotik, hindari Vibrio</span></div>
+    </div>
+  </div>
+  <div class="disease-card">
+    <div class="disease-header medium"><span class="disease-icon">🦠</span><div><div class="disease-name">Vibriosis</div><div class="disease-level">Risiko: SEDANG — Endemik</div></div></div>
+    <div class="disease-body">
+      <div class="disease-row"><span class="dl">Agen</span><span class="dv">Vibrio harveyi (bercahaya!), V. alginolyticus</span></div>
+      <div class="disease-row"><span class="dl">Gejala</span><span class="dv">Bercahaya malam hari (glowing shrimp!), nekrosis insang</span></div>
+      <div class="disease-row"><span class="dl">Manajemen</span><span class="dv">Probiotik kompetitif (Bacillus, Lactobacillus)</span></div>
+    </div>
+  </div>
+</div>
+
+<h4 class="subsection-title">🔒 Protokol Biosekuriti Tambak Udang (5 Level)</h4>
+<div class="biosec-levels">
+  <div class="biosec-level"><div class="biosec-num">1</div><div class="biosec-text"><strong>Perimeter — Pagar + Jaring Anti Burung + Perangkap Kepiting</strong>Mencegah predator dan vektor penyakit dari luar masuk ke tambak</div></div>
+  <div class="biosec-level"><div class="biosec-num">2</div><div class="biosec-text"><strong>Air Masuk — Filter 200 Mikron + UV/Klorinasi + Settling Pond</strong>Air laut harus difilter dan desinfeksi sebelum masuk ke tambak produksi</div></div>
+  <div class="biosec-level"><div class="biosec-num">3</div><div class="biosec-text"><strong>Benur — PCR Test SPF Sebelum Tebar</strong>Uji PCR untuk WSSV, EMS, IMNV, TSV — jangan tebar benur tidak bersertifikat!</div></div>
+  <div class="biosec-level"><div class="biosec-num">4</div><div class="biosec-text"><strong>Peralatan — Desinfeksi Kaporit 20 ppm Setiap Pakai</strong>Semua alat yang masuk ke tambak harus didesinfeksi terlebih dahulu</div></div>
+  <div class="biosec-level"><div class="biosec-num">5</div><div class="biosec-text"><strong>Personal — Ganti Baju + Alas Kaki Sebelum Masuk Tambak</strong>Manusia juga bisa membawa patogen — standar kebersihan ketat!</div></div>
+</div>
+
+<div class="card reveal">
+  <h4 style="margin-bottom:10px;color:var(--accent2)">📱 JALA Tech — Smart Shrimp Farming Indonesia</h4>
+  <div class="info-box">
+    Platform IoT berbasis smartphone untuk tambak udang. Fitur utama:
+    <ul style="margin-top:8px;padding-left:20px;font-size:0.9rem">
+      <li>Sensor DO, pH, suhu, salinitas <strong>real-time</strong> dengan alarm ke HP</li>
+      <li>Prediksi panen menggunakan <strong>AI model</strong> berbasis data pertumbuhan</li>
+      <li>Rekomendasi pemberian pakan harian otomatis</li>
+      <li>Integrasi keuangan: tracking biaya produksi & proyeksi profit</li>
+    </ul>
+  </div>
+  <div class="table-wrap" style="margin-top:12px">
+    <table>
+      <tr><th>Dampak JALA Tech (per 2023)</th><th>Angka</th></tr>
+      <tr><td>Pengguna tambak aktif</td><td>&gt;1.000 tambak</td></tr>
+      <tr><td>Reduksi mortalitas udang</td><td>rata-rata <strong>-15%</strong></td></tr>
+      <tr><td>Peningkatan efisiensi FCR</td><td>rata-rata <strong>+12%</strong></td></tr>
+      <tr><td>Nilai transaksi panen difasilitasi</td><td>&gt;<strong>Rp 500 miliar/tahun</strong></td></tr>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- BANDENG -->
+<div id="bandeng" class="reveal">
+<h3 class="section-title">3.3 Ikan Bandeng (Chanos chanos)</h3>
+<div class="info-box">
+  🏛️ Salah satu ikan budidaya <strong>tertua di Indonesia</strong> (sejak abad ke-8)! Komoditas wajib di berbagai upacara adat. Sangat euryhaline — toleran salinitas 0–45 ppt.
+</div>
+
+<div class="chain-steps">
+  <div class="chain-step"><div class="chain-icon">🌊</div><div class="chain-label">Silvofishery</div><div class="chain-detail">Mangrove + tambak<br>1–3 ekor/m²<br>300–800 kg/ha</div></div>
+  <div class="chain-step"><div class="chain-icon">🏊</div><div class="chain-label">Semi Intensif</div><div class="chain-detail">5–15 ekor/m²<br>Pelet + klekap<br>3–8 ton/ha</div></div>
+  <div class="chain-step"><div class="chain-icon">🌊</div><div class="chain-label">KJA Laut</div><div class="chain-detail">30–50 ekor/m³<br>Pelet 28–30%<br>Siklus 4–6 bln</div></div>
+</div>
+</div>
+
+<!-- ========================================================
+     BAB 4: LAUT
+     ======================================================== -->
+<div id="bab4" class="chapter-header reveal" style="background: linear-gradient(135deg, #0A2342, #1565A0, #0099CC);">
+  <div class="chapter-num">Bab 4</div>
+  <h2>Akuakultur Laut (Mariculture)</h2>
+  <div class="chapter-icon">🌊</div>
+</div>
+
+<div class="reveal">
+<div class="table-wrap">
+<table>
+  <tr><th>Parameter Air Laut Tropis</th><th>Kisaran Alami</th><th>Optimal KJA Laut</th></tr>
+  <tr><td>Salinitas</td><td>30–35 ppt</td><td>28–33 ppt</td></tr>
+  <tr><td>Suhu</td><td>24–32°C</td><td>26–30°C</td></tr>
+  <tr><td>DO (Oksigen Terlarut)</td><td>5–8 mg/L</td><td>&gt;5 mg/L</td></tr>
+  <tr><td>pH</td><td>7,8–8,3</td><td>7,8–8,2</td></tr>
+  <tr><td>Kecerahan</td><td>3–20 m</td><td>&gt;5 m</td></tr>
+  <tr><td>Arus</td><td>0,1–1,5 m/detik</td><td>0,1–0,5 m/detik</td></tr>
+</table>
+</div>
+</div>
+
+<!-- KERAPU -->
+<div id="kerapu" class="reveal">
+<h3 class="section-title">4.2 Ikan Kerapu (Epinephelus spp.)</h3>
+
+<div class="species-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+  <div class="species-flip" onclick="this.classList.toggle('flipped')">
+    <div class="species-flip-inner">
+      <div class="species-front" style="background:linear-gradient(135deg,#7B0000,#C0392B)">
+        <div class="species-emoji">🐡</div>
+        <div class="species-name">Kerapu Tikus/Bebek</div>
+        <div class="species-latin">Cromileptes altivelis</div>
+        <div class="species-hint">↔ Tap detail</div>
+      </div>
+      <div class="species-back">
+        <div class="species-back-row"><span class="spec-label">Harga</span><span class="spec-val">USD 35–80/kg 💰💰</span></div>
+        <div class="species-back-row"><span class="spec-label">Siklus</span><span class="spec-val">12 bulan (400–600g)</span></div>
+        <div class="species-back-row"><span class="spec-label">Pasar</span><span class="spec-val">Hongkong/China (ikan hidup)</span></div>
+        <div class="species-back-row"><span class="spec-label">Ciri</span><span class="spec-val">Berbintik-bintik hitam</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="species-flip" onclick="this.classList.toggle('flipped')">
+    <div class="species-flip-inner">
+      <div class="species-front" style="background:linear-gradient(135deg,#1A237E,#283593)">
+        <div class="species-emoji">🐟</div>
+        <div class="species-name">Kerapu Cantang (Hybrid)</div>
+        <div class="species-latin">E. fuscoguttatus × E. lanceolatus</div>
+        <div class="species-hint">↔ Tap detail</div>
+      </div>
+      <div class="species-back">
+        <div class="species-back-row"><span class="spec-label">Harga</span><span class="spec-val">USD 12–20/kg</span></div>
+        <div class="species-back-row"><span class="spec-label">Siklus</span><span class="spec-val">8–10 bln (800g–1kg) ⭐</span></div>
+        <div class="species-back-row"><span class="spec-label">Keunggulan</span><span class="spec-val">Pertumbuhan tercepat!</span></div>
+        <div class="species-back-row"><span class="spec-label">Tren</span><span class="spec-val">Semakin dominan industri</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="species-flip" onclick="this.classList.toggle('flipped')">
+    <div class="species-flip-inner">
+      <div class="species-front" style="background:linear-gradient(135deg,#4A0080,#7B1FA2)">
+        <div class="species-emoji">🐠</div>
+        <div class="species-name">Kerapu Batik</div>
+        <div class="species-latin">Epinephelus microdon</div>
+        <div class="species-hint">↔ Tap detail</div>
+      </div>
+      <div class="species-back">
+        <div class="species-back-row"><span class="spec-label">Harga</span><span class="spec-val">USD 40–100/kg 💰💰💰</span></div>
+        <div class="species-back-row"><span class="spec-label">Status</span><span class="spec-val">Masih riset aktif</span></div>
+        <div class="species-back-row"><span class="spec-label">Pasar</span><span class="spec-val">Live fish premium</span></div>
+        <div class="species-back-row"><span class="spec-label">Budidaya</span><span class="spec-val">Masih terbatas</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="info-box">
+  <strong>🔬 Fakta Unik: Kerapu adalah Hermafrodit Protogini!</strong><br>
+  Semua kerapu <strong>lahir sebagai betina</strong>. Ketika ukurannya cukup besar dan menjadi individu dominan, barulah berubah jadi jantan. Implikasi budidaya: di KJA tidak ada jantan, jadi perlu rekayasa hormonal untuk mendapatkan induk jantan!
+</div>
+
+<h4 class="subsection-title">🗓️ Jadwal Kerja Operator KJA Kerapu</h4>
+<div class="card">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;align-items:flex-start;gap:12px;padding:10px;background:var(--bg2);border-radius:10px">
+      <strong style="min-width:55px;color:var(--accent)">06.00</strong>
+      <span style="font-size:0.88rem">Cek kondisi ikan (perilaku, mortalitas) → Feeding pagi (30% pakan harian) → Ukur DO & suhu (subuh = DO terendah!)</span>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:12px;padding:10px;background:var(--bg2);border-radius:10px">
+      <strong style="min-width:55px;color:var(--accent)">10.00</strong>
+      <span style="font-size:0.88rem">Feeding kedua</span>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:12px;padding:10px;background:var(--bg2);border-radius:10px">
+      <strong style="min-width:55px;color:var(--accent)">12.00</strong>
+      <span style="font-size:0.88rem">Inspeksi jaring (kebocoran, biofouling = organisme menempel di jaring) → Bersihkan jika perlu</span>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:12px;padding:10px;background:var(--bg2);border-radius:10px">
+      <strong style="min-width:55px;color:var(--accent)">14.00</strong>
+      <span style="font-size:0.88rem">Feeding ketiga (30% pakan harian)</span>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:12px;padding:10px;background:var(--bg2);border-radius:10px">
+      <strong style="min-width:55px;color:var(--accent)">17.00</strong>
+      <span style="font-size:0.88rem">Feeding sore (terakhir) → Catat konsumsi pakan & estimasi FCR → Cek tali mooring & kondisi KJA</span>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:12px;padding:10px;background:var(--accent3);border-radius:10px;border-left:3px solid var(--accent)">
+      <strong style="min-width:55px;color:var(--accent)">Mingguan</strong>
+      <span style="font-size:0.88rem">Ganti jaring (anti-fouling) → Sampling pertumbuhan 30–50 ekor → Cek kesehatan: sirip, kulit, mata, perilaku</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- RUMPUT LAUT -->
+<div id="rumputlaut" class="reveal">
+<h3 class="section-title">4.4 Rumput Laut</h3>
+<div class="info-box">
+  🌿 Indonesia adalah <strong>produsen rumput laut terbesar ke-2 di dunia</strong>! Produksi: 10,6 juta ton (2021), ekspor &gt;USD 200 juta/tahun. Sentra: NTT, Sulawesi Selatan, Maluku.
+</div>
+
+<div class="table-wrap">
+<table>
+  <tr><th>Spesies</th><th>Produk Utama</th><th>Kegunaan Industri</th><th>Harga Kering</th></tr>
+  <tr><td><strong>Kappaphycus alvarezii</strong></td><td>Kappa-karaginan</td><td>Pengental pangan (es krim, jeli, saus), kapsul obat, gel biomedis</td><td>Rp 6.000–9.000/kg</td></tr>
+  <tr><td><strong>Eucheuma denticulatum</strong></td><td>Iota-karaginan</td><td>Kombinasi dengan Kappaphycus untuk gel berbeda</td><td>—</td></tr>
+  <tr><td><strong>Gracilaria sp.</strong></td><td>Agar-agar</td><td>Industri pangan, media biologi, pakan alami abalone</td><td>Bervariasi</td></tr>
+</table>
+</div>
+
+<div class="warn-box">
+  <strong>⚠️ ICE-ICE DISEASE — Penyebab Kegagalan Panen Utama Rumput Laut</strong><br>
+  Thallus memutih dan mengapung seperti es. Penyebab: stres multi-faktor (suhu &gt;32°C, salinitas terlalu rendah/tinggi, UV berlebih, infeksi Vibrio).<br>
+  Kerugian bisa mencapai 50–100% produksi dalam satu lokasi!<br><br>
+  <strong>Pencegahan:</strong> Pilih lokasi arus sedang (0,2–0,5 m/s), tidak tanam saat panas ekstrem, rotasi lokasi tiap 2–3 siklus, gunakan strain varietal yang sudah beradaptasi.
+</div>
+</div>
+
+<!-- ========================================================
+     BAB 5: OFFSHORE
+     ======================================================== -->
+<div id="bab5" class="chapter-header reveal" style="background: linear-gradient(135deg, #0A1628, #0D3B6E, #1565A0);">
+  <div class="chapter-num">Bab 5</div>
+  <h2>Offshore Aquaculture — Budidaya di Laut Lepas</h2>
+  <div class="chapter-icon">⛵</div>
+</div>
+
+<div class="reveal">
+<div class="info-box">
+  <strong>🌊 Apa itu Offshore Aquaculture?</strong><br>
+  Budidaya organisme laut di perairan terbuka <strong>lebih dari 3 mil dari garis pantai</strong>, menggunakan sistem keramba submersible atau semi-submersible yang dirancang untuk menahan gelombang dan arus laut dalam.
+</div>
+
+<div class="card">
+  <h4 style="margin-bottom:14px;color:var(--accent2)">🚀 Mengapa Offshore Dikembangkan?</h4>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="display:flex;gap:10px;font-size:0.88rem"><span style="color:var(--accent);font-weight:700;min-width:20px">1.</span><span>Ruang pesisir semakin sempit (konflik dengan nelayan, pariwisata, konservasi)</span></div>
+    <div style="display:flex;gap:10px;font-size:0.88rem"><span style="color:var(--accent);font-weight:700;min-width:20px">2.</span><span>Kualitas air pesisir memburuk akibat pencemaran dan eutrofikasi</span></div>
+    <div style="display:flex;gap:10px;font-size:0.88rem"><span style="color:var(--accent);font-weight:700;min-width:20px">3.</span><span>Permintaan produk akuakultur terus meningkat global</span></div>
+    <div style="display:flex;gap:10px;font-size:0.88rem"><span style="color:var(--accent);font-weight:700;min-width:20px">4.</span><span>Teknologi material HDPE dan sistem monitoring semakin canggih</span></div>
+    <div style="display:flex;gap:10px;font-size:0.88rem"><span style="color:var(--accent);font-weight:700;min-width:20px">5.</span><span>Arus kuat di offshore justru optimal untuk ikan — melatih otot, kualitas air prima</span></div>
+  </div>
+</div>
+
+<div class="card reveal">
+  <h4 style="margin-bottom:12px;color:var(--accent2)">🌍 Studi Kasus Global: Ocean Farm 1 — SalMar, Norwegia</h4>
+  <div class="param-grid">
+    <div class="param-card good"><div class="param-icon">📏</div><div class="param-value">110 m</div><div class="param-name">Diameter (½ lapangan bola!)</div><div class="param-status">Raksasa</div></div>
+    <div class="param-card good"><div class="param-icon">🐟</div><div class="param-value">200.000</div><div class="param-name">Kapasitas ekor salmon</div><div class="param-status">2 juta kg/tahun</div></div>
+    <div class="param-card good"><div class="param-icon">📡</div><div class="param-value">200+</div><div class="param-name">Sensor kualitas air</div><div class="param-status">Real-time</div></div>
+    <div class="param-card warn"><div class="param-icon">💰</div><div class="param-value">USD 50 jt</div><div class="param-name">Biaya Investasi</div><div class="param-status">NOK 450 juta</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px">
+    <div style="background:var(--bg2);border-radius:10px;padding:12px">
+      <strong style="color:var(--green);font-size:0.85rem">✅ Keunggulan Ocean Farm 1:</strong>
+      <ul style="padding-left:16px;font-size:0.82rem;margin-top:6px;line-height:1.9;color:var(--text2)">
+        <li>Kualitas air prima (jauh dari pencemaran)</li>
+        <li>Salmon tumbuh lebih cepat (arus melatih otot)</li>
+        <li>Mortalitas lebih rendah (tidak ada sea lice)</li>
+        <li>Zero discharge ke pesisir sensitif</li>
+      </ul>
+    </div>
+    <div style="background:var(--bg2);border-radius:10px;padding:12px">
+      <strong style="color:var(--red);font-size:0.85rem">❌ Tantangan:</strong>
+      <ul style="padding-left:16px;font-size:0.82rem;margin-top:6px;line-height:1.9;color:var(--text2)">
+        <li>Biaya investasi sangat tinggi</li>
+        <li>Butuh kapal khusus untuk operasional</li>
+        <li>Perawatan saat cuaca buruk sangat sulit</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ========================================================
+     BAB 6: TEKNOLOGI MODERN
+     ======================================================== -->
+<div id="bab6" class="chapter-header reveal" style="background: linear-gradient(135deg, #1A0533, #4A0E82, #7B1FA2);">
+  <div class="chapter-num">Bab 6</div>
+  <h2>Teknologi Modern Lintas Sistem</h2>
+  <div class="chapter-icon">🤖</div>
+</div>
+
+<div class="reveal">
+<h3 class="section-title">6.1 Smart Aquaculture & Precision Farming</h3>
+
+<div class="tech-layers">
+  <div class="tech-layer">
+    <div class="tech-layer-title">📡 LAYER 1 — Sensor & Pengumpulan Data</div>
+    <div class="tech-tags">
+      <span class="tech-tag">Multi-parameter sonde (DO, pH, suhu, salinitas)</span>
+      <span class="tech-tag">Kamera bawah air (perilaku ikan)</span>
+      <span class="tech-tag">Sonar (estimasi biomassa)</span>
+      <span class="tech-tag">Drone udara (inspeksi KJA)</span>
+      <span class="tech-tag">Buoy sensor (offshore + satellite)</span>
+    </div>
+  </div>
+  <div class="tech-layer">
+    <div class="tech-layer-title">🌐 LAYER 2 — Konektivitas</div>
+    <div class="tech-tags">
+      <span class="tech-tag">LoRaWAN (jarak jauh, hemat daya)</span>
+      <span class="tech-tag">4G/LTE</span>
+      <span class="tech-tag">Satellite IoT (Iridium, Inmarsat)</span>
+      <span class="tech-tag">NB-IoT (sensor statis)</span>
+    </div>
+  </div>
+  <div class="tech-layer">
+    <div class="tech-layer-title">🧠 LAYER 3 — AI & Pemrosesan</div>
+    <div class="tech-tags">
+      <span class="tech-tag">Edge computing (analisis lokal)</span>
+      <span class="tech-tag">Cloud platform (historis + analitik)</span>
+      <span class="tech-tag">AI/ML model (prediksi kualitas air, penyakit)</span>
+      <span class="tech-tag">Computer vision (counting, size estimation)</span>
+    </div>
+  </div>
+  <div class="tech-layer">
+    <div class="tech-layer-title">⚙️ LAYER 4 — Aktuator (Aksi Otomatis)</div>
+    <div class="tech-tags">
+      <span class="tech-tag">Autofeeder (pakan presisi)</span>
+      <span class="tech-tag">Aerator otomatis (on/off berdasarkan DO)</span>
+      <span class="tech-tag">Feed barge otomatis (KJA offshore)</span>
+      <span class="tech-tag">Alert System SMS/WhatsApp ke peternak</span>
+    </div>
+  </div>
+</div>
+
+<h3 class="section-title">6.2 Inovasi Pakan Modern</h3>
+
+<div class="card">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+    <div style="border:1px solid var(--border);border-radius:12px;padding:16px">
+      <h4 style="color:var(--accent2);margin-bottom:10px">🪲 BSF (Black Soldier Fly)</h4>
+      <div style="font-size:0.85rem;color:var(--text2);line-height:1.8">
+        <div>Protein: <strong>40–50%</strong> (setara tepung ikan!)</div>
+        <div>Lemak: <strong>30–35%</strong> (sangat energi-padat)</div>
+        <div>BSF mengkonversi sampah organik → protein berkualitas</div>
+        <div style="margin-top:8px;color:var(--text3)">Status Indonesia: BRIN sedang uji coba untuk pakan nila/lele</div>
+      </div>
+    </div>
+    <div style="border:1px solid var(--border);border-radius:12px;padding:16px">
+      <h4 style="color:var(--accent2);margin-bottom:10px">🌿 Mikroalga</h4>
+      <div style="font-size:0.85rem;color:var(--text2);line-height:1.8">
+        <div><em>Spirulina platensis</em>: protein <strong>60–70%</strong>, kaya DHA</div>
+        <div><em>Chlorella vulgaris</em>: imunostimulan, antivirus</div>
+        <div><em>Schizochytrium sp.</em>: DHA tinggi, pengganti fish oil</div>
+        <div style="margin-top:8px;color:var(--text3)">Mahal, tapi menggantikan fish meal dalam pakan premium</div>
+      </div>
+    </div>
+    <div style="border:1px solid var(--border);border-radius:12px;padding:16px">
+      <h4 style="color:var(--accent2);margin-bottom:10px">🫘 Fermentasi Bungkil Kedelai</h4>
+      <div style="font-size:0.85rem;color:var(--text2);line-height:1.8">
+        <div>Meningkatkan kecernaan protein <strong>15–25%</strong></div>
+        <div>Mendegradasi anti-nutritional factors</div>
+        <div>Mengurangi ketergantungan tepung ikan impor</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h3 class="section-title">6.3 Jejak Karbon Akuakultur & Blue Economy</h3>
+
+<div class="card">
+  <p style="font-size:0.88rem;color:var(--text2);margin-bottom:18px">💡 Berapa CO₂ yang dihasilkan untuk memproduksi 1 kg protein? Semakin kecil angkanya, semakin ramah lingkungan!</p>
+  <div class="carbon-chart">
+    <div class="carbon-row"><span class="carbon-species">🐄 Daging Sapi</span><div class="carbon-bar-wrap"><div class="carbon-bar meat" style="width:100%">30–60 kg CO₂e</div></div></div>
+    <div class="carbon-row"><span class="carbon-species">🐓 Daging Ayam</span><div class="carbon-bar-wrap"><div class="carbon-bar chicken" style="width:20%">8–12 kg</div></div></div>
+    <div class="carbon-row"><span class="carbon-species">🦐 Udang Tambak</span><div class="carbon-bar-wrap"><div class="carbon-bar shrimp" style="width:30%">10–18 kg</div></div></div>
+    <div class="carbon-row"><span class="carbon-species">🐟 Salmon Farm</span><div class="carbon-bar-wrap"><div class="carbon-bar salmon" style="width:13%">5–8 kg</div></div></div>
+    <div class="carbon-row"><span class="carbon-species">🐠 Lele (Bioflok)</span><div class="carbon-bar-wrap"><div class="carbon-bar catfish" style="width:8%">3–5 kg</div></div></div>
+    <div class="carbon-row"><span class="carbon-species">🐟 Ikan Nila</span><div class="carbon-bar-wrap"><div class="carbon-bar tilapia" style="width:6%">2–4 kg</div></div></div>
+    <div class="carbon-row"><span class="carbon-species">🌿 Rumput Laut</span><div class="carbon-bar-wrap"><div class="carbon-bar seaweed"></div></div><span class="carbon-neg">NEGATIF ✅ Menyerap CO₂!</span></div>
+    <div class="carbon-row"><span class="carbon-species">🦪 Kerang/Tiram</span><div class="carbon-bar-wrap"><div class="carbon-bar oyster"></div></div><span class="carbon-neg">NEGATIF ✅ Sekuestrasi karbon!</span></div>
+  </div>
+  <div class="info-box" style="margin-top:16px">
+    <strong>🌏 Implikasi Blue Economy Indonesia:</strong><br>
+    Akuakultur ikan dan udang jauh lebih ramah lingkungan dari ternak darat. Rumput laut dan kerang merupakan solusi pangan <em>carbon negative</em> — menyerap karbon! Potensi Indonesia sebagai "carbon sink" global melalui Blue Economy sangat besar.
+  </div>
+</div>
+</div>
+
+<!-- ========================================================
+     REFERENSI
+     ======================================================== -->
+<div id="referensi" class="chapter-header reveal" style="background: linear-gradient(135deg, #2C3E50, #4A6FA5, #5D8DBF);">
+  <div class="chapter-num">Master Referensi</div>
+  <h2>Referensi Akademik</h2>
+  <div class="chapter-icon">📚</div>
+</div>
+
+<div class="reveal">
+<div class="table-wrap">
+<table class="ref-table">
+  <tr><th>No</th><th>Kategori</th><th>Sumber</th></tr>
+  <tr><td>1</td><td><span class="ref-tag">FAO</span></td><td>FAO. (2022). <em>SOFIA: The State of World Fisheries and Aquaculture</em>. Rome; FAO Cultured Aquatic Species Information Profiles; FAO Technical Papers No. 387, 456, 500</td></tr>
+  <tr><td>2</td><td><span class="ref-tag">Jurnal</span></td><td>Aquaculture (Elsevier); Reviews in Aquaculture; Journal of the World Aquaculture Society; Aquacultural Engineering; Diseases of Aquatic Organisms</td></tr>
+  <tr><td>3</td><td><span class="ref-tag">Buku</span></td><td>Pillay & Kutty (2005); Boyd & Tucker (1998); Tidwell (2012); Timmons & Ebeling (2013); Halver & Hardy (2002)</td></tr>
+  <tr><td>4</td><td><span class="ref-tag">Universitas</span></td><td>IPB University; UNAIR; UNDIP; UGM; Universitas Hasanuddin; Auburn University; Wageningen UR</td></tr>
+  <tr><td>5</td><td><span class="ref-tag">Kementerian</span></td><td>KKP Statistik Perikanan Budidaya 2022; DJPB Pedoman Teknis; BRIN Laporan Riset Perikanan; Badan Karantina Ikan</td></tr>
+  <tr><td>6</td><td><span class="ref-tag">Jurnal Spesifik</span></td><td>Bondad-Reantaso et al. (2012) Diseases in Asian Aquaculture; Avnimelech (2007) Bioflok; Martins et al. (2010) RAS Europe</td></tr>
+</table>
+</div>
+</div>
+
+</main>
+
+<footer>
+  <div style="font-size:2rem;margin-bottom:12px">🌊🐟🦐🌿🐡</div>
+  <strong>Manajemen Akuakultur Tawar, Payau & Laut</strong><br>
+  Platform Edukasi untuk <strong>JIHAN</strong> · Riset Akademik Komprehensif<br>
+  <div style="margin-top:12px;font-size:0.78rem">Sumber: FAO, KKP, IPB University, Elsevier Aquaculture, dan berbagai referensi akademik internasional</div>
+</footer>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Kembali ke atas">↑</button>
+
+<script>
+// ===== LOADING SCREEN =====
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loading-screen').classList.add('hidden');
+    setTimeout(() => {
+      document.getElementById('loading-screen').style.display = 'none';
+      triggerReveal();
+    }, 800);
+  }, 3200);
+});
+
+// ===== THEME SWITCHER =====
+function setTheme(theme, btn) {
+  document.documentElement.setAttribute('data-theme', theme === 'classic' ? '' : theme);
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  localStorage.setItem('aq-theme', theme);
+}
+// Restore theme
+const saved = localStorage.getItem('aq-theme');
+if (saved && saved !== 'classic') {
+  document.documentElement.setAttribute('data-theme', saved);
+  const btns = { warm: '.warm', dark: '.dark-btn' };
+  if (btns[saved]) {
+    document.querySelector('.theme-btn.classic').classList.remove('active');
+    document.querySelector('.theme-btn' + btns[saved]).classList.add('active');
+  }
+}
+
+// ===== TOC TOGGLE =====
+function toggleTOC() {
+  document.getElementById('toc-panel').classList.toggle('open');
+}
+
+// ===== SCHEDULE TABS =====
+function showSched(id, el) {
+  document.querySelectorAll('.sched-content').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.sched-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('sched-' + id).classList.add('active');
+  el.classList.add('active');
+}
+
+// ===== SCROLL REVEAL =====
+function triggerReveal() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+// Run reveal if loading already done
+setTimeout(triggerReveal, 3500);
+
+// ===== BACK TO TOP =====
+const backBtn = document.getElementById('back-top');
+window.addEventListener('scroll', () => {
+  backBtn.classList.toggle('visible', window.scrollY > 400);
+});
+
+// ===== SMOOTH ANCHOR SCROLL for TOC links =====
+document.querySelectorAll('.toc-item a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById('toc-panel').classList.remove('open');
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) setTimeout(() => target.scrollIntoView({behavior:'smooth', block:'start'}), 100);
+  });
+});
+</script>
+</body>
+</html>
